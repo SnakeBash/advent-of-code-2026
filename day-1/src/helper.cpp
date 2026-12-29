@@ -14,11 +14,11 @@ int read_input(const std::string& s_filename, std::vector<int>& vec_input_lines)
         return 1;
     }
 
-    std::string s_input{};
+    std::string sInput{};
 
-    while(inf >> s_input)
+    while(inf >> sInput)
     {
-        std::cout << s_input << "\n";
+        std::cout << sInput << "\n";
     }
 
     return 0;
