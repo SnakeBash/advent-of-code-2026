@@ -1,6 +1,6 @@
 #include "helper.h"
 
-int read_input(const std::string& sFileName, std::vector<int>& vecInputLines)
+int ReadInput(const std::string& sFileName, std::vector<int>& vecInputLines)
 {
     std::ifstream inf{sFileName};
 
@@ -15,8 +15,6 @@ int read_input(const std::string& sFileName, std::vector<int>& vecInputLines)
 
     while(inf >> sInput)
     {
-        std::cout << sInput << "\n";
-        
         vecInputLines.push_back(std::stoi(sInput));
     }
 

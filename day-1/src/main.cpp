@@ -7,13 +7,11 @@
 
 #include "helper.h"
 
-void ToMap(std::map<int, int>& mapValues, std::vector<int>& vecValues)
+void ToMap(std::map<int, int>& mapValues, const std::vector<int>& vecValues)
 {
-    for(int iValue : vecValues)
+    for(const int iValue : vecValues)
     {
         const auto [it, bStatus] = mapValues.try_emplace(iValue, 0);
-
-        std::cout << "Value in Map : " << it->first << " for " << it->second << "\n";
 
         it->second++;
     }
@@ -31,7 +29,6 @@ void FindMostFrequentIDs(std::map<int, int>& mapValues, std::array<int, 3>& arrM
 
         mapValues.erase(it);
     }
-
 }
 
 void FindLeastFrequentIDs(std::map<int, int>& mapValues, std::array<int, 3>& arrMostFrequentIds)
@@ -46,7 +43,6 @@ void FindLeastFrequentIDs(std::map<int, int>& mapValues, std::array<int, 3>& arr
 
         mapValues.erase(it);
     }
-
 }
 
 int main()
@@ -57,7 +53,7 @@ int main()
 
     const std::string sFileName{RESOURCES_PATH "input.txt"};
 
-    read_input(sFileName, vecIds);
+    ReadInput(sFileName, vecIds);
 
     std::map<int,int> mapIds{};
 
@@ -65,9 +61,9 @@ int main()
 
     std::array<int,3> arrMostFrequentIds{};
 
-    FindLeastFrequentIDs(mapIds, arrMostFrequentIds);
+    FindMostFrequentIDs(mapIds, arrMostFrequentIds);
 
-    for(int iValue : arrMostFrequentIds)
+    for(const int iValue : arrMostFrequentIds)
     {
         std::cout << "Value : " << iValue << "\n";
     }
