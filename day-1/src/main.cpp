@@ -17,29 +17,16 @@ void ToMap(std::map<int, int>& mapValues, const std::vector<int>& vecValues)
     }
 }
 
-void FindMostFrequentIDs(std::map<int, int>& mapValues, std::array<int, 3>& arrMostFrequentIds)
+template <typename Comparator>
+void FindIDs(std::map<int, int> mapValues, std::array<int, 3>& arrIDs, const Comparator oComparator)
 {
     for(int iIndex = 0; iIndex < 3 && !mapValues.empty(); iIndex++)
     {
-       auto it = std::max_element(mapValues.begin(), mapValues.end(), [](const auto& a, const auto& b) {
-                return a.second < b.second;
+       auto it = std::max_element(mapValues.begin(), mapValues.end(), [&oComparator](const auto& a, const auto& b) {
+                return oComparator(a.second, b.second);
             });
 
-        arrMostFrequentIds[iIndex] = it->first;
-
-        mapValues.erase(it);
-    }
-}
-
-void FindLeastFrequentIDs(std::map<int, int>& mapValues, std::array<int, 3>& arrMostFrequentIds)
-{
-    for(int iIndex = 0; iIndex < 3 && !mapValues.empty(); iIndex++)
-    {
-       auto it = std::max_element(mapValues.begin(), mapValues.end(), [](const auto& a, const auto& b) {
-                return a.second > b.second;
-            });
-
-        arrMostFrequentIds[iIndex] = it->first;
+        arrIDs[iIndex] = it->first;
 
         mapValues.erase(it);
     }
@@ -59,13 +46,20 @@ int main()
 
     ToMap(mapIds, vecIds);
 
-    std::array<int,3> arrMostFrequentIds{};
+    std::array<int,3> arrIDs{};
 
-    FindMostFrequentIDs(mapIds, arrMostFrequentIds);
+    FindIDs(mapIds, arrIDs, std::greater<int>{});
 
-    for(const int iValue : arrMostFrequentIds)
+    for(const int iValue : arrIDs)
     {
-        std::cout << "Value : " << iValue << "\n";
+        std::cout << "Most frequent value : " << iValue << "\n";
+    }
+
+    FindIDs(mapIds, arrIDs, std::less<int>{});
+
+    for(const int iValue : arrIDs)
+    {
+        std::cout << "Less frequent value : " << iValue << "\n";
     }
 
     return 0;
